@@ -7,116 +7,124 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
-body {
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
     margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; /* penting biar ga scroll */
     font-family: 'Poppins', sans-serif;
-    background: #6b8062;
+    background: #6f8468;
 }
 
 /* WRAPPER */
 .wrapper {
     display: grid;
-    grid-template-columns: 230px 1fr 320px;
+    grid-template-columns: 220px 1fr 320px;
+    width: 100vw;
     height: 100vh;
+    overflow: hidden;
 }
 
 /* SIDEBAR */
 .sidebar {
-    background: #4f6447;
-    padding: 20px;
+    background: #4e6447;
     color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255,255,255,0.1);
 }
 
-.profile-box {
-    background: rgba(255,255,255,0.2);
+.profile {
     padding: 12px;
+    background: rgba(255,255,255,0.2);
     border-radius: 10px;
     margin-bottom: 20px;
 }
 
-.menu-item {
+.menu {
     padding: 12px;
-    border-radius: 10px;
     background: rgba(255,255,255,0.2);
+    border-radius: 10px;
 }
 
-.logout-box {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    right: 20px;
+.logout {
+    margin-top: auto;
     background: rgba(255,255,255,0.2);
     padding: 12px;
     border-radius: 10px;
     text-align: center;
-    color: white;
-    text-decoration: none;
 }
 
 /* MAIN */
 .main {
-    padding: 25px;
+    padding: 20px;
+    overflow: hidden;
 }
 
-/* CARD ATAS */
-.cards {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.card {
-    flex: 1;
-    background: white;
-    border-radius: 15px;
-    padding: 15px;
-    text-align: center;
-}
-
-.card h2 {
-    margin: 5px 0 0;
+/* TITLE */
+h2 {
+    color: #f1f1f1;
+    margin: 0 0 10px 0;
+    font-size: 20px;
 }
 
 /* CHART */
 .chart-box {
     background: #000;
     border-radius: 25px;
-    padding: 20px;
+    padding: 15px;
+    height: 320px; /* penting biar ga kepanjangan */
+    box-shadow: 0 0 25px rgba(0,255,150,0.2);
 }
 
 /* RIGHT PANEL */
 .right {
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-/* STATUS */
-.current-status {
-    background: white;
     padding: 20px;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.current-status h1 {
-    margin: 0;
-    font-size: 40px;
-}
-
-.danger {
-    color: #F44336;
-    font-weight: bold;
+    overflow: hidden;
 }
 
 /* RIWAYAT */
-.history-box {
-    background: white;
+.history-card {
+    background: #dcdcdc;
     padding: 12px;
     border-radius: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
 }
+
+/* STATUS */
+.status-section {
+    margin-top: 25px;
+}
+
+.status-container {
+    display: flex;
+    gap: 15px;
+}
+
+.status-card {
+    background: #dcdcdc;
+    padding: 15px;
+    border-radius: 15px;
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* WARNA STATUS */
+.green { color: #2ecc71; }
+.yellow { color: #f1c40f; }
+.red { color: #e74c3c; }
+
 </style>
 </head>
 
@@ -126,59 +134,62 @@ body {
 
     <!-- SIDEBAR -->
     <div class="sidebar">
-        <div class="profile-box">👤 Username</div>
-        <div class="menu-item">📊 Dashboard User</div>
-        <a href="/" class="logout-box">🚪 Logout</a>
+        <div class="profile">👤 Username</div>
+        <div class="menu">📊 Dashboard User</div>
+        <div class="logout">🚪 Logout</div>
     </div>
 
     <!-- MAIN -->
     <div class="main">
 
-        <!-- CARDS -->
-        <div class="cards">
-            <div class="card">
-                🔥
-                <h2>52°C</h2>
-                <p>Tertinggi</p>
-            </div>
-            <div class="card">
-                ❄️
-                <h2>25°C</h2>
-                <p>Terendah</p>
-            </div>
-            <div class="card">
-                📊
-                <h2>38°C</h2>
-                <p>Rata-rata</p>
-            </div>
-        </div>
-
-        <!-- CHART -->
         <h2>Grafik Suhu</h2>
+
         <div class="chart-box">
             <canvas id="chart"></canvas>
+        </div>
+
+        <!-- STATUS -->
+        <div class="status-section">
+            <h2>Status Suhu</h2>
+
+            <div class="status-container">
+                <div class="status-card">
+                    <div class="green">🌡 Aman</div>
+                    <p>26°C - 10:05</p>
+                </div>
+
+                <div class="status-card">
+                    <div class="yellow">🌡 Waspada</div>
+                    <p>36°C - 12:25</p>
+                </div>
+
+                <div class="status-card">
+                    <div class="red">🌡 Bahaya</div>
+                    <p>52°C - 13:30</p>
+                </div>
+            </div>
         </div>
 
     </div>
 
     <!-- RIGHT -->
     <div class="right">
+        <h2>Riwayat Suhu</h2>
 
-        <!-- STATUS SEKARANG -->
-        <div class="current-status">
-            <p>Status Saat Ini</p>
-            <h1 class="danger">52°C</h1>
-            <p>🔥 Bahaya</p>
+        <div class="history-card">
+            <span class="green">🌡 Aman</span>
+            <span>26°C - 10:05</span>
         </div>
 
-        <!-- RIWAYAT -->
-        <div>
-            <h3>Riwayat Suhu</h3>
-            <div class="history-box">🟢 Aman - 26°C - 10:05</div>
-            <div class="history-box">🟡 Waspada - 36°C - 12:25</div>
-            <div class="history-box">🔴 Bahaya - 52°C - 13:30</div>
+        <div class="history-card">
+            <span class="yellow">🌡 Waspada</span>
+            <span>36°C - 12:25</span>
         </div>
 
+        <div class="history-card">
+            <span class="red">🌡 Bahaya</span>
+            <span>52°C - 13:30</span>
+        </div>
     </div>
 
 </div>
@@ -195,13 +206,14 @@ new Chart(ctx, {
             data: [25, 28, 32, 34, 37, 40, 42, 44, 46, 48, 49, 52],
             borderColor: '#00ff88',
             backgroundColor: 'rgba(0,255,136,0.2)',
-            tension: 0.4
+            tension: 0.4,
+            pointBackgroundColor: '#00ff88'
         }]
     },
     options: {
         plugins: {
             legend: {
-                labels: { color: 'white' }
+                labels: { color: '#00ff88' }
             }
         },
         scales: {
