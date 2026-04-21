@@ -16,7 +16,7 @@ html, body {
     margin: 0;
     padding: 0;
     height: 100%;
-    overflow: hidden; /* penting biar ga scroll */
+    overflow: hidden;
     font-family: 'Poppins', sans-serif;
     background: #6f8468;
 }
@@ -24,54 +24,109 @@ html, body {
 /* WRAPPER */
 .wrapper {
     display: grid;
-    grid-template-columns: 220px 1fr 320px;
+    grid-template-columns: 220px 1fr;
     width: 100vw;
     height: 100vh;
-    overflow: hidden;
 }
 
 /* SIDEBAR */
 .sidebar {
-    background: #4e6447;
+    background: linear-gradient(180deg, #4e6447, #3f5239);
     color: white;
     padding: 20px;
     display: flex;
     flex-direction: column;
-    border-right: 1px solid rgba(255,255,255,0.1);
+    gap: 15px;
 }
 
 .profile {
-    padding: 12px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 10px;
-    margin-bottom: 20px;
+    padding: 14px;
+    border-radius: 14px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 45px; 
+    margin-bottom: -10px;
+}
+
+.profile img {
+    width: 18px;
 }
 
 .menu {
-    padding: 12px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 10px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 10px 5px;
+    background: transparent;
+    border-radius: 0;
+
+    transition: 0.3s;
+}
+
+.menu img {
+    width: 18px;
+}
+
+.menu.active {
+    padding: 14px;
+    border-radius: 14px;
+
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+}
+
+.menu.flat {
+    opacity: 0.85;
+}
+
+.menu.flat:hover {
+    opacity: 1;
+    transform: translateX(5px);
 }
 
 .logout {
     margin-top: auto;
-    background: rgba(255,255,255,0.2);
-    padding: 12px;
-    border-radius: 10px;
-    text-align: center;
+    padding: 14px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+}
+
+.logout img {
+    width: 16px;
 }
 
 /* MAIN */
 .main {
-    padding: 20px;
-    overflow: hidden;
+    padding: 20px 30px;
 }
 
 /* TITLE */
 h2 {
     color: #f1f1f1;
-    margin: 0 0 10px 0;
-    font-size: 20px;
+    margin: 10px 0;
+}
+
+/* STATUS */
+.status-container {
+    display: flex;
+    gap: 15px;
+}
+
+.status-card {
+    background: #e9e9e9;
+    padding: 16px;
+    border-radius: 16px;
+    flex: 1;
+    text-align: center;
+    font-weight: 500;
 }
 
 /* CHART */
@@ -79,48 +134,54 @@ h2 {
     background: #000;
     border-radius: 25px;
     padding: 15px;
-    height: 320px; /* penting biar ga kepanjangan */
-    box-shadow: 0 0 25px rgba(0,255,150,0.2);
-}
-
-/* RIGHT PANEL */
-.right {
-    padding: 20px;
-    overflow: hidden;
+    height: 320px;
+    margin-top: 10px;
+    margin-bottom: 20px; /* penting biar ga nempel */
 }
 
 /* RIWAYAT */
+.history-section {
+    margin-top: 10px;
+}
+
 .history-card {
-    background: #dcdcdc;
-    padding: 12px;
-    border-radius: 12px;
-    margin-bottom: 12px;
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
+    align-items: center;
+
+    background: #f2f2f2;
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    transition: 0.2s;
 }
 
-/* STATUS */
-.status-section {
-    margin-top: 25px;
+.history-card:hover {
+    transform: translateX(4px);
 }
 
-.status-container {
-    display: flex;
-    gap: 15px;
+/* kiri */
+.history-card .left {
+    font-weight: 500;
 }
 
-.status-card {
-    background: #dcdcdc;
-    padding: 15px;
-    border-radius: 15px;
-    flex: 1;
-    text-align: center;
-    font-size: 14px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+/* kanan */
+.history-card .right {
+    text-align: right;
 }
 
-/* WARNA STATUS */
+.history-card .right strong {
+    font-size: 15px;
+}
+
+.history-card .right small {
+    font-size: 12px;
+    color: #777;
+}
+
+/* WARNA */
 .green { color: #2ecc71; }
 .yellow { color: #f1c40f; }
 .red { color: #e74c3c; }
@@ -134,62 +195,88 @@ h2 {
 
     <!-- SIDEBAR -->
     <div class="sidebar">
-        <div class="profile">👤 Username</div>
-        <div class="menu">📊 Dashboard User</div>
-        <div class="logout">🚪 Logout</div>
+        <div class="profile">
+            <img src="/icon/user.png">
+            <span>Username</span>
+        </div>
+
+        <div class="menu active">
+            <img src="/icon/dashboard.png">
+            <span>Dashboard User</span>
+        </div>
+
+        <div class="menu flat">
+            <img src="icon/grafik.png">
+            <span>Grafik Suhu</span>
+        </div>
+
+        <div class="menu flat">
+            <img src="icon/riwayat.png">
+            <span>Riwayat Suhu</span>
+        </div>
+
+        <div class="logout">
+            <img src="/icon/logout.png">
+            <span>Logout</span>
+        </div>
     </div>
 
     <!-- MAIN -->
     <div class="main">
 
-        <h2>Grafik Suhu</h2>
+        <!-- STATUS -->
+        <h2>Status Suhu</h2>
+        <div class="status-container">
+            <div class="status-card">
+                <div class="green">🌡 Aman</div>
+                <p>26°C - 10:05</p>
+            </div>
 
+            <div class="status-card">
+                <div class="yellow">🌡 Waspada</div>
+                <p>36°C - 12:25</p>
+            </div>
+
+            <div class="status-card">
+                <div class="red">🌡 Bahaya</div>
+                <p>52°C - 13:30</p>
+            </div>
+        </div>
+
+        <!-- CHART -->
         <div class="chart-box">
             <canvas id="chart"></canvas>
         </div>
 
-        <!-- STATUS -->
-        <div class="status-section">
-            <h2>Status Suhu</h2>
+        <!-- RIWAYAT -->
+        <div class="history-section">
 
-            <div class="status-container">
-                <div class="status-card">
-                    <div class="green">🌡 Aman</div>
-                    <p>26°C - 10:05</p>
-                </div>
-
-                <div class="status-card">
-                    <div class="yellow">🌡 Waspada</div>
-                    <p>36°C - 12:25</p>
-                </div>
-
-                <div class="status-card">
-                    <div class="red">🌡 Bahaya</div>
-                    <p>52°C - 13:30</p>
+            <div class="history-card">
+                <div class="left green">🌡 Aman</div>
+                <div class="right">
+                    <strong>26°C</strong>
+                    <small>Senin, 21 Apr 2026 • 10:05</small>
                 </div>
             </div>
+
+            <div class="history-card">
+                <div class="left yellow">🌡 Waspada</div>
+                <div class="right">
+                    <strong>36°C</strong>
+                    <small>Senin, 21 Apr 2026 • 12:25</small>
+                </div>
+            </div>
+
+            <div class="history-card">
+                <div class="left red">🌡 Bahaya</div>
+                <div class="right">
+                    <strong>52°C</strong>
+                    <small>Senin, 21 Apr 2026 • 13:30</small>
+                </div>
+            </div>
+
         </div>
 
-    </div>
-
-    <!-- RIGHT -->
-    <div class="right">
-        <h2>Riwayat Suhu</h2>
-
-        <div class="history-card">
-            <span class="green">🌡 Aman</span>
-            <span>26°C - 10:05</span>
-        </div>
-
-        <div class="history-card">
-            <span class="yellow">🌡 Waspada</span>
-            <span>36°C - 12:25</span>
-        </div>
-
-        <div class="history-card">
-            <span class="red">🌡 Bahaya</span>
-            <span>52°C - 13:30</span>
-        </div>
     </div>
 
 </div>
