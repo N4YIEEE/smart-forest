@@ -97,6 +97,8 @@ html, body {
     justify-content: center;
     gap: 8px;
     background: rgba(255,255,255,0.08);
+    text-decoration: none;
+    color: white;
 }
 
 .logout img {
@@ -215,10 +217,10 @@ h2 {
             <span>Riwayat Suhu</span>
         </div>
 
-        <div class="logout">
+        <a href="/" class="logout">
             <img src="/icon/logout.png">
             <span>Logout</span>
-        </div>
+        </a>
     </div>
 
     <!-- MAIN -->

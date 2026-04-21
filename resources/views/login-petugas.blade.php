@@ -1,116 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Login Petugas</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Login Petugas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            font-family: 'Poppins', sans-serif;
-            background: #2f3e2f;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
-        .left {
-            width: 50%;
-            background: url('/forest.jpg') no-repeat center center/cover;
-        }
+<style>
 
-        .right {
-            width: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .card {
-            width: 70%;
-            padding: 40px;
-            border-radius: 25px;
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(15px);
-            text-align: center;
-            color: white;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
+/* BODY */
+body {
+    height: 100vh;
+    display: flex;
+    font-family: 'Poppins', sans-serif;
+    background: #2f3e2f;
+}
 
-        .title {
-            display: inline-block;
-            padding: 8px 25px;
-            border-radius: 30px;
-            background: rgba(0,0,0,0.3); 
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255,255,255,0.2);
-            margin-bottom: 20px;
-        }
+/* LEFT */
+.left {
+    width: 50%;
+    background: url('/forest.jpg') no-repeat center center/cover;
+    position: relative;
+}
 
-        .role {
-            display: inline-block;
-            padding: 8px 25px;
-            border-radius: 30px;
-            background: rgba(255,255,255,0.3); 
-            color: white;
-            margin-bottom: 20px;
-            backdrop-filter: blur(10px);
-        }
+.left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
 
-        input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 20px;
-            border: none;
-            outline: none;
-        }
+/* RIGHT */
+.right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-        .btn-glass {
-            margin-top: 15px;
-            padding: 10px 30px;
-            border-radius: 30px;
-            border: none;
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(15px);
-            color: white;
-            cursor: pointer;
-            transition: 0.3s;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
+/* CARD */
+.card {
+    width: 70%;
+    padding: 45px;
+    border-radius: 25px;
 
-        .btn-glass:hover {
-            background: rgba(255,255,255,0.25);
-            transform: scale(1.05);
-        }
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
 
-        .header {
-            display: flex;
-            flex-direction: column; /* ini bikin ke bawah */
-            align-items: center;
-        }
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
 
-    </style>
+    text-align: center;
+    color: white;
+
+    animation: fadeIn 0.8s ease;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* HEADER */
+.header {
+    margin-bottom: 25px;
+}
+
+.title {
+    display: inline-block;
+    padding: 8px 25px;
+    border-radius: 30px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.role {
+    display: inline-block;
+    padding: 8px 25px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.2);
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+/* LABEL */
+label {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color: #ddd;
+}
+
+/* INPUT GROUP */
+.input-group {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.15);
+    border-radius: 25px;
+    padding: 0 10px;
+    margin-bottom: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.input-group span {
+    margin-right: 8px;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+}
+
+input::placeholder {
+    color: #ccc;
+}
+
+/* FOCUS */
+.input-group:focus-within {
+    box-shadow: 0 0 10px rgba(100,255,150,0.6);
+    transform: scale(1.02);
+}
+
+/* BUTTON */
+.btn-glass {
+    margin-top: 15px;
+    padding: 12px 30px;
+
+    border-radius: 30px;
+    border: none;
+
+    background: linear-gradient(135deg, #10996bb6, #10b981);
+    color: white;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-glass:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(76,175,80,0.5);
+}
+
+.btn-glass:active {
+    transform: scale(0.95);
+}
+
+/* STATUS MINI */
+.status-mini {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #00ff48;
+}
+
+/* EXTRA */
+.extra {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #ccc;
+}
+
+/* SHOW PASSWORD */
+.show-pass {
+    cursor: pointer;
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    opacity: 0.9;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 15px;
+}
+
+.input-group:focus-within .icon {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    opacity: 0.9;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+}
+
+.input-group:focus-within .icon {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+</style>
 </head>
+
 <body>
 
+<!-- LEFT -->
 <div class="left"></div>
 
+<!-- RIGHT -->
 <div class="right">
     <div class="card">
+
         <div class="header">
-    <div class="title">Login</div>
-    <div class="role">Petugas</div>
-</div>
+            <div class="title">Login</div><br>
+            <div class="role">Petugas</div>
+        </div>
 
-        <input type="email" placeholder="Email">
-        <input type="password" placeholder="Password">
+        <!-- FORM -->
+        <form onsubmit="login(event)">
 
-        <a href="/dashboard-petugas">
-    <button class="btn-glass">Login</button>
-</a>
+            <label>Email</label>
+            <div class="input-group">
+                <img src="/icon/email.png" class="icon">
+                <input type="email" placeholder="Masukkan email" required autofocus>
+            </div>
+
+            <label>Password</label>
+            <div class="input-group">
+                <img src="/icon/lock.png" class="icon">
+                <input type="password" id="password" placeholder="Masukkan password" required>
+                <span class="show-pass" onclick="togglePass()">👁</span>
+            </div>
+
+            <button class="btn-glass" id="btn">Login</button>
+
+        </form>
+
+        <!-- STATUS -->
+        <div class="status-mini">
+            🌡 Suhu saat ini: 26°C • Aman
+        </div>
+
+        <div class="extra">
+            Forest Monitoring System
+        </div>
+
     </div>
 </div>
+
+<script>
+
+function togglePass() {
+    const p = document.getElementById("password");
+    p.type = p.type === "password" ? "text" : "password";
+}
+
+function login(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById("btn");
+    btn.innerText = "Loading...";
+    btn.disabled = true;
+
+    setTimeout(() => {
+        window.location.href = "/dashboard-petugas";
+    }, 1000);
+}
+
+</script>
 
 </body>
 </html>

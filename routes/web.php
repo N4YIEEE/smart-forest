@@ -25,3 +25,15 @@ Route::get('/login-petugas', function () {
 Route::get('/dashboard-petugas', function () {
     return view('dashboard-petugas');
 });
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/log-activity', function () {
+    return view('log-activity');
+});
+
+Route::get('/map', function () {
+    return view('map'); 
+})->name('map');
