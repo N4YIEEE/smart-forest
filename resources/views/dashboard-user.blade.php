@@ -10,26 +10,21 @@
 body {
     margin: 0;
     font-family: 'Poppins', sans-serif;
-    overflow: hidden; 
-    padding: 0;
     background: #6b8062;
 }
 
 /* WRAPPER */
 .wrapper {
+    display: grid;
+    grid-template-columns: 230px 1fr 320px;
     height: 100vh;
-    display: flex;
-    width: 100vw;
 }
 
 /* SIDEBAR */
 .sidebar {
-    width: 230px;
     background: #4f6447;
-    border-radius: 0px;
     padding: 20px;
     color: white;
-    position: relative;
 }
 
 .profile-box {
@@ -42,9 +37,6 @@ body {
 .menu-item {
     padding: 12px;
     border-radius: 10px;
-}
-
-.menu-item.active {
     background: rgba(255,255,255,0.2);
 }
 
@@ -57,85 +49,73 @@ body {
     padding: 12px;
     border-radius: 10px;
     text-align: center;
+    color: white;
+    text-decoration: none;
 }
 
 /* MAIN */
 .main {
-    flex: 1;
-    background: #6f8567;
-    border-radius: 0 25px 25px 0;
+    padding: 25px;
+}
+
+/* CARD ATAS */
+.cards {
     display: flex;
-    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
-/* CONTENT */
-.content {
-    width: 90%;
-    max-width: 1100px;
-    padding: 30px;
+.card {
+    flex: 1;
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
 }
 
-/* TOP GRID */
-.top {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 30px;
+.card h2 {
+    margin: 5px 0 0;
 }
 
 /* CHART */
 .chart-box {
     background: #000;
-    border-radius: 30px;
+    border-radius: 25px;
     padding: 20px;
+}
+
+/* RIGHT PANEL */
+.right {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* STATUS */
+.current-status {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.current-status h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+.danger {
+    color: #F44336;
+    font-weight: bold;
 }
 
 /* RIWAYAT */
 .history-box {
-    background: #ddd;
-    padding: 15px;
-    border-radius: 15px;
-    margin-bottom: 15px;
-}
-
-/* STATUS */
-.status-section {
-    margin-top: 40px;
-}
-
-.status {
-    display: flex;
-    gap: 25px;
-    margin-top: 15px;
-}
-
-.status-box {
-    padding: 20px;
-    border-radius: 20px;
-    width: 220px;
-    color: white;
-    text-align: center;
-    font-weight: bold;
-}
-
-/* WARNA STATUS */
-.aman { background: #4CAF50; }
-.waspada { background: #FFC107; color: black; }
-.bahaya { background: #F44336; }
-
-/* MINI INFO */
-.summary {
-    margin-bottom: 20px;
-    font-size: 14px;
-}
-
-.logout-box {
-    text-decoration: none;
-    color: white;
-}
-
-html {
-    margin: 0;
-    padding: 0;
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
 }
 </style>
 </head>
@@ -147,61 +127,62 @@ html {
     <!-- SIDEBAR -->
     <div class="sidebar">
         <div class="profile-box">👤 Username</div>
-
-        <div class="menu-item active">📊 Dashboard User</div>
-
+        <div class="menu-item">📊 Dashboard User</div>
         <a href="/" class="logout-box">🚪 Logout</a>
     </div>
 
     <!-- MAIN -->
     <div class="main">
-        <div class="content">
 
-            <!-- RINGKASAN -->
-            <div class="summary">
-                🔥 Suhu tertinggi: 52°C | ❄️ Terendah: 25°C | 📊 Rata-rata: 38°C
+        <!-- CARDS -->
+        <div class="cards">
+            <div class="card">
+                🔥
+                <h2>52°C</h2>
+                <p>Tertinggi</p>
             </div>
-
-            <!-- TOP -->
-            <div class="top">
-
-                <!-- GRAFIK -->
-                <div>
-                    <h2>Grafik Suhu</h2>
-
-                    <div class="chart-box">
-                        <canvas id="chart"></canvas>
-                    </div>
-                </div>
-
-                <!-- RIWAYAT -->
-                <div>
-                    <h2>Riwayat Suhu</h2>
-
-                    <div class="history-box">🟢 Aman - 26°C - 10:05</div>
-                    <div class="history-box">🟡 Waspada - 36°C - 12:25</div>
-                    <div class="history-box">🔴 Bahaya - 52°C - 13:30</div>
-                </div>
-
+            <div class="card">
+                ❄️
+                <h2>25°C</h2>
+                <p>Terendah</p>
             </div>
-
-            <!-- STATUS -->
-            <div class="status-section">
-                <h2>Status Suhu</h2>
-
-                <div class="status">
-                    <div class="status-box aman">Aman<br>26°C</div>
-                    <div class="status-box waspada">Waspada<br>36°C</div>
-                    <div class="status-box bahaya">Bahaya<br>52°C</div>
-                </div>
+            <div class="card">
+                📊
+                <h2>38°C</h2>
+                <p>Rata-rata</p>
             </div>
-
         </div>
+
+        <!-- CHART -->
+        <h2>Grafik Suhu</h2>
+        <div class="chart-box">
+            <canvas id="chart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+
+        <!-- STATUS SEKARANG -->
+        <div class="current-status">
+            <p>Status Saat Ini</p>
+            <h1 class="danger">52°C</h1>
+            <p>🔥 Bahaya</p>
+        </div>
+
+        <!-- RIWAYAT -->
+        <div>
+            <h3>Riwayat Suhu</h3>
+            <div class="history-box">🟢 Aman - 26°C - 10:05</div>
+            <div class="history-box">🟡 Waspada - 36°C - 12:25</div>
+            <div class="history-box">🔴 Bahaya - 52°C - 13:30</div>
+        </div>
+
     </div>
 
 </div>
 
-<!-- CHART SCRIPT -->
 <script>
 const ctx = document.getElementById('chart');
 
@@ -220,18 +201,12 @@ new Chart(ctx, {
     options: {
         plugins: {
             legend: {
-                labels: {
-                    color: 'white'
-                }
+                labels: { color: 'white' }
             }
         },
         scales: {
-            x: {
-                ticks: { color: 'white' }
-            },
-            y: {
-                ticks: { color: 'white' }
-            }
+            x: { ticks: { color: 'white' } },
+            y: { ticks: { color: 'white' } }
         }
     }
 });
