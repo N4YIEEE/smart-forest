@@ -179,6 +179,15 @@ input::placeholder {
 /* SHOW PASSWORD */
 .show-pass {
     cursor: pointer;
+    font-size: 16px;
+    opacity: 0.6; /* Agar tidak terlalu terang jika tidak ditekan */
+    transition: 0.3s;
+    padding-right: 10px;
+}
+
+.show-pass:hover {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(100, 255, 150, 0.8); /* Efek glow neon green */
 }
 
 .icon {
@@ -219,6 +228,11 @@ input::placeholder {
     filter: brightness(1.2);
 }
 
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
 </style>
 </head>
 
@@ -236,25 +250,26 @@ input::placeholder {
             <div class="role">Petugas</div>
         </div>
 
-        <!-- FORM -->
-        <form onsubmit="login(event)">
+            <form method="POST" action="/login-petugas">
+    @csrf
 
-            <label>Email</label>
-            <div class="input-group">
-                <img src="/icon/email.png" class="icon">
-                <input type="email" placeholder="Masukkan email" required autofocus>
-            </div>
+    <label>Email</label>
+    <div class="input-group">
+        <img src="/icon/email.png" class="icon">
+        <input type="email" name="email" placeholder="Masukkan email" required autofocus>
+    </div>
 
-            <label>Password</label>
-            <div class="input-group">
-                <img src="/icon/lock.png" class="icon">
-                <input type="password" id="password" placeholder="Masukkan password" required>
-                <span class="show-pass" onclick="togglePass()">👁</span>
-            </div>
+    <label>Password</label>
+    <div class="input-group">
+        <img src="/icon/lock.png" class="icon">
+        <input type="password" name="password" id="password" placeholder="Masukkan password" required>
+        <span class="show-pass" onclick="togglePass()">👁</span>
+    </div>
 
-            <button class="btn-glass" id="btn">Login</button>
-
+    <button type="submit" class="btn-glass">Login</button>
         </form>
+
+
 
         <!-- STATUS -->
         <div class="status-mini">
@@ -275,18 +290,28 @@ function togglePass() {
     p.type = p.type === "password" ? "text" : "password";
 }
 
-function login(e) {
-    e.preventDefault();
+</script>
 
-    const btn = document.getElementById("btn");
-    btn.innerText = "Loading...";
-    btn.disabled = true;
+<script>
+    // Bagian ini menangkap sinyal dari server (Laravel)
+    // Jika ada error pada email, jalankan fungsi pop-up
+    @if ($errors->has('email'))
+        window.onload = function() {
+            // Kita cari input email berdasarkan atribut name="email"
+            const emailInput = document.querySelector('input[name="email"]');
+            
+            // 1. Set pesan yang kamu mau (Bahasa Inggris)
+            emailInput.setCustomValidity("Your account is not registered.");
+            
+            // 2. Perintahkan browser memunculkan pop-up "pinjaman" tadi
+            emailInput.reportValidity();
 
-    setTimeout(() => {
-        window.location.href = "/dashboard-petugas";
-    }, 1000);
-}
-
+            // 3. Hapus pesan error segera setelah user mengetik lagi
+            emailInput.oninput = function() {
+                emailInput.setCustomValidity("");
+            };
+        };
+    @endif
 </script>
 
 </body>

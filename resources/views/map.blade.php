@@ -72,11 +72,11 @@
             <div class="p-8">
                 <div class="flex items-center gap-4 mb-10">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 p-[1px]">
-                        <div class="w-full h-full rounded-2xl bg-black flex items-center justify-center font-bold text-white italic">N</div>
+                        <div class="w-full h-full rounded-2xl bg-black flex items-center justify-center font-bold text-white italic">{{ strtoupper(substr(session('nama'), 0, 1)) }}</div>
                     </div>
                     <div>
-                        <h2 class="text-sm font-semibold text-white uppercase tracking-tighter">Naya</h2>
-                        <span class="text-[10px] text-gray-500 font-medium uppercase">Admin Panel</span>
+                        <h2 class="text-sm font-semibold text-white leading-tight uppercase tracking-tighter">{{ session('nama') }}</h2>
+                        <span class="text-[10px] text-gray-500 font-medium tracking-widest uppercase">Admin Panel</span>
                     </div>
                 </div>
                 <nav class="space-y-2">
